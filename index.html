@@ -774,5 +774,94 @@
       }
     });
   </script>
+<script>
+    // Fallback automático de video temático en memoria si no existe ./video-manufactura.mp4 ni carga fuente remota
+    (function setupPlantVideoFallback() {
+      const vid = document.querySelector('#video-industrial video');
+      if (!vid) return;
+
+      let fallbackCreated = false;
+      function createPlantClip() {
+        if (fallbackCreated || !window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return;
+        fallbackCreated = true;
+
+        const c = document.createElement('canvas');
+        c.width = 640;
+        c.height = 360;
+        const ctx = c.getContext('2d');
+        const stream = c.captureStream(24);
+        let chunks = [];
+        let rec;
+        try {
+          rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        } catch (e) {
+          return;
+        }
+
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const wasPlaying = !vid.paused;
+          vid.src = url;
+          vid.load();
+          if (wasPlaying) vid.play().catch(() => {});
+        };
+
+        let frame = 0;
+        const totalFrames = 72;
+        rec.start();
+
+        const interval = setInterval(() => {
+          frame++;
+          const grad = ctx.createLinearGradient(0, 0, 640, 360);
+          grad.addColorStop(0, '#162821');
+          grad.addColorStop(1, '#2b3d35');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 640, 360);
+
+          // Cinta de clasificación y cajas/lotes en movimiento
+          ctx.fillStyle = '#263830';
+          ctx.fillRect(0, 210, 640, 48);
+          ctx.strokeStyle = '#8da996';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-1, 210, 642, 48);
+
+          const offset = (frame * 9) % 220;
+          for (let x = -180 + offset; x < 700; x += 220) {
+            ctx.fillStyle = '#dfeae4';
+            ctx.fillRect(x, 168, 76, 40);
+            ctx.fillStyle = '#68495a';
+            ctx.fillRect(x + 10, 178, 56, 8);
+          }
+
+          // Indicador de cadena de frío (-20 °C)
+          ctx.fillStyle = '#eef1ef';
+          ctx.font = 'bold 20px sans-serif';
+          ctx.fillText('MARINAFRES — Línea IQF y Cadena de Frío (-20 °C)', 36, 46);
+          ctx.font = '14px sans-serif';
+          ctx.fillStyle = '#cfe0d7';
+          ctx.fillText('Demo local activa (sube video-manufactura.mp4 para usar tu propio clip)', 36, 330);
+
+          if (frame >= totalFrames) {
+            clearInterval(interval);
+            rec.stop();
+          }
+        }, 1000 / 24);
+      }
+
+      vid.addEventListener('error', createPlantClip, true);
+      const lastSource = vid.querySelector('source:last-of-type');
+      if (lastSource) {
+        lastSource.addEventListener('error', () => {
+          setTimeout(() => {
+            if (!vid.duration || Number.isNaN(vid.duration)) {
+              createPlantClip();
+            }
+          }, 800);
+        });
+      }
+    })();
+</script>
 </body>
 </html>
