@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARINAFRES — Planta Manufacturera y Procesamiento Acuícola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-light: #eef1ef;
+      --card-white: #ffffff;
+      --mint-panel: #dfeae4;
+      --pine-dark: #1d352c;
+      --pine-mid: #325447;
+      --plum-accent: #68495a;
+      --text-main: #18221e;
+      --text-soft: #48544f;
+      --border-line: #ccd5d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.7;
+      text-align: justify;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--pine-dark);
+      text-align: left;
+    }
+
+    p, li, span, label {
+      text-align: justify;
+    }
+
+    a {
+      color: var(--pine-mid);
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--plum-accent);
+    }
+
+    /* Encabezado corporativo superior */
+    .top-header {
+      background: var(--pine-dark);
+      color: #eef1ef;
+      padding: 1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-mark {
+      background: var(--plum-accent);
+      color: #ffffff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #eef1ef;
+    }
+
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .header-nav a {
+      color: #dce4df;
+    }
+
+    .header-nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Botón música de fondo */
+    .music-toggle {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 950;
+      background: var(--plum-accent);
+      color: #ffffff;
+      border: 2px solid var(--pine-dark);
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(24, 34, 30, 0.25);
+    }
+
+    .music-toggle:hover {
+      background: var(--pine-dark);
+    }
+
+    /* Hero industrial con banner + tarjeta de métricas */
+    .industrial-hero {
+      max-width: 1260px;
+      margin: 2.2rem auto 3rem;
+      padding: 0 5%;
+    }
+
+    .hero-banner {
+      background: var(--card-white);
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .hero-copy {
+      padding: 2.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kicker-pill {
+      display: inline-block;
+      background: var(--mint-panel);
+      color: var(--pine-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-copy p {
+      color: var(--text-soft);
+      margin-bottom: 1.6rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn-pine {
+      background: var(--pine-dark);
+      color: #eef1ef;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-pine:hover {
+      background: var(--plum-accent);
+      color: #ffffff;
+    }
+
+    .btn-border {
+      background: transparent;
+      color: var(--pine-dark);
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1.5px solid var(--pine-dark);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-border:hover {
+      background: var(--mint-panel);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Contenedor de secciones */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto 3.5rem;
+      padding: 0 5%;
+    }
+
+    .section-title-bar {
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--plum-accent);
+      padding-left: 1rem;
+    }
+
+    .section-title-bar span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--plum-accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title-bar h2 {
+      font-size: clamp(1.85rem, 2.8vw, 2.4rem);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .white-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 1.6rem;
+    }
+
+    .white-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* Líneas de manufactura */
+    .lines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .line-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .line-card img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .line-content {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 0.55rem;
+    }
+
+    .line-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--plum-accent);
+    }
+
+    .line-price {
+      font-weight: 700;
+      color: var(--pine-dark);
+    }
+
+    .line-footer {
+      margin-top: auto;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Video industrial */
+    .plant-video-panel {
+      background: var(--mint-panel);
+      border: 1px solid #bfd0c7;
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .video-shell {
+      background: #101915;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--pine-dark);
+    }
+
+    .video-shell video {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Control de lotes y turnos */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .batch-input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--border-line);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin: 0.8rem 0;
+      background: var(--bg-light);
+    }
+
+    .batch-result {
+      margin-top: 0.9rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      background: var(--mint-panel);
+      border-left: 4px solid var(--pine-dark);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .shift-list {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+
+    .shift-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-line);
+      font-size: 0.9rem;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .link-box {
+      background: var(--card-white);
+      border: 1px solid var(--border-line);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: block;
+    }
+
+    .link-box:hover {
+      border-color: var(--plum-accent);
+      transform: translateY(-2px);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 30, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-panel {
+      background: var(--card-white);
+      border-radius: 12px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.8rem;
+      border: 1px solid var(--border-line);
+    }
+
+    footer {
+      background: var(--pine-dark);
+      color: #eef1ef;
+      padding: 2.2rem 6%;
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: #cfe0d7;
+    }
+
+    @media (max-width: 920px) {
+      .hero-banner, .plant-video-panel, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <audio id="plantAudio" loop preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=ambient-piano-logo-10804.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="plantAudioBtn" class="music-toggle" type="button">
+    <span id="plantAudioLabel">Activar música de fondo</span>
+  </button>
+
+  <header class="top-header">
+    <a href="#inicio" class="brand-lockup">
+      <span class="brand-mark">MF</span>
+      <span class="brand-title">MARINAFRES</span>
+    </a>
+    <nav class="header-nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#planta">Quiénes Somos</a>
+      <a href="#portafolio">Líneas de Proceso</a>
+      <a href="#video-industrial">Video Operativo</a>
+      <a href="#lotes">Control de Lotes</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#recursos">Hipervínculos</a>
+    </nav>
+  </header>
+
+  <section id="inicio" class="industrial-hero">
+    <div class="hero-banner">
+      <div class="hero-copy">
+        <span class="kicker-pill">Procesamiento Industrial &bull; Cadena de Frío</span>
+        <h1>Manufactura Acuícola y Empaque de Precisión</h1>
+        <p>
+          Marinafres opera líneas estandarizadas de recepción, clasificación por calibre, congelación rápida y
+          empaque al vacío para producto camaronero destinado a distribución mayorista y exportación, con control
+          térmico continuo y trazabilidad documental por lote.
+        </p>
+        <div class="btn-row">
+          <a href="#portafolio" class="btn-pine">Ver líneas de producción</a>
+          <a href="#video-industrial" class="btn-border">Ver video de planta</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1100&q=85" alt="Instalaciones y control técnico en planta manufacturera" />
+      </div>
+    </div>
+  </section>
+
+  <section id="planta" class="container">
+    <div class="section-title-bar">
+      <span>Perfil Corporativo</span>
+      <h2>Quiénes Somos</h2>
+    </div>
+    <div class="grid-3">
+      <article class="white-card">
+        <h3>Historia</h3>
+        <p>
+          Fundada en 2014 por el ingeniero industrial Roberto Villamar y la especialista en inocuidad Lorena
+          Cedeño, la planta inició con dos túneles de congelación estática y hoy integra clasificación calibrada,
+          glaseado y despacho refrigerado programado.
+        </p>
+      </article>
+      <article class="white-card">
+        <h3>Misión</h3>
+        <p>
+          Entregar producto manufacturado con uniformidad de talla, integridad térmica y cumplimiento estricto de
+          protocolos operativos para cadenas de suministro exigentes.
+        </p>
+      </article>
+      <article class="white-card">
+        <h3>Visión</h3>
+        <p>
+          Consolidarnos para 2030 como una planta manufacturera modelo en eficiencia energética, trazabilidad
+          digital de lotes y aprovechamiento sostenible de subproductos.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="portafolio" class="container">
+    <div class="section-title-bar">
+      <span>Portafolio Manufacturero</span>
+      <h2>Líneas de Producto y Operaciones</h2>
+    </div>
+    <div class="lines-grid">
+      <article class="line-card">
+        <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=900&q=80" alt="Camarón pelado y calibrado en bandeja" />
+        <div class="line-content">
+          <span class="line-tag">Congelación Individual Rápida</span>
+          <h3>Camarón Pelado y Desvenado IQF</h3>
+          <span class="line-price">$7.80 / kg ref.</span>
+          <p>Piezas congeladas individualmente para dosificación precisa en servicios alimentarios y retail.</p>
+          <div class="line-footer">
+            <button class="btn-border" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="openModal('Camarón Pelado y Desvenado IQF', '$7.80 / kg ref.', 'Bolsas de 1 kg y cajas maestras de 10 kg. Conservación recomendada a -18 °C o inferior.')">Especificación</button>
+            <a href="#lotes">Consultar lote &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="line-card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Presentación de producto marino procesado" />
+        <div class="line-content">
+          <span class="line-tag">Bloque Glaseado</span>
+          <h3>Entero Congelado en Bloque</h3>
+          <span class="line-price">$5.40 / kg ref.</span>
+          <p>Clasificación homogénea por calibre con capa protectora de glaseo para conservar textura y frescura.</p>
+          <div class="line-footer">
+            <button class="btn-border" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="openModal('Entero Congelado en Bloque', '$5.40 / kg ref.', 'Cajas reforzadas de 2 kg y 6 kg con etiqueta de trazabilidad y fecha de empaque.')">Especificación</button>
+            <a href="#lotes">Consultar lote &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="line-card">
+        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80" alt="Control técnico y laboratorio de calidad" />
+        <div class="line-content">
+          <span class="line-tag">Aseguramiento Técnico</span>
+          <h3>Control de Cadena de Frío</h3>
+          <span class="line-price">Certificación por lote</span>
+          <p>Monitoreo continuo de temperatura desde recepción hasta pre-cámara y liberación de carga.</p>
+          <div class="line-footer">
+            <button class="btn-border" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="openModal('Control de Cadena de Frío', 'Certificación por lote', 'Registro horario de temperatura y verificación de integridad de sellado antes del despacho.')">Especificación</button>
+            <a href="#lotes">Consultar lote &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="line-card">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Logística de carga paletizada en almacén" />
+        <div class="line-content">
+          <span class="line-tag">Distribución Mayorista</span>
+          <h3>Despacho Paletizado Refrigerado</h3>
+          <span class="line-price">Programación diaria</span>
+          <p>Consolidación en pallets estandarizados con coordinación de transporte refrigerado y guía digital.</p>
+          <div class="line-footer">
+            <button class="btn-border" style="padding: 0.45rem 0.9rem; font-size: 0.8rem;" type="button" onclick="openModal('Despacho Paletizado Refrigerado', 'Programación diaria', 'Control documental de salida y confirmación de recepción en destino.')">Especificación</button>
+            <a href="#lotes">Consultar lote &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="video-industrial" class="container">
+    <div class="plant-video-panel">
+      <div class="video-shell">
+        <video controls playsinline preload="metadata" poster="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80">
+          <source src="./video-manufactura.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-scientist-working-with-a-microscope-in-a-laboratory-39773-large.mp4" type="video/mp4" />
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-worker-on-an-assembly-line-42654-large.mp4" type="video/mp4" />
+          Tu navegador no soporta la etiqueta de video HTML5.
+        </video>
+      </div>
+      <div>
+        <div class="section-title-bar" style="margin-bottom: 1rem;">
+          <span>Multimedia Operativo</span>
+          <h2>Inspección y Control en Planta</h2>
+        </div>
+        <p style="margin-bottom: 1rem;">
+          Video demostrativo de control técnico y operación industrial integrado en HTML5. Si deseas usar tu propio
+          archivo grabado o descargado en GitHub, súbelo como <strong>video-manufactura.mp4</strong> en la misma
+          carpeta del repositorio.
+        </p>
+        <div class="btn-row">
+          <a href="#portafolio" class="btn-pine">Ver líneas</a>
+          <a href="https://developer.mozilla.org/es/docs/Web/HTML/Element/audio" target="_blank" rel="noopener noreferrer" class="btn-border">Etiqueta &lt;audio&gt;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lotes" class="container">
+    <div class="section-title-bar">
+      <span>Operaciones y Logística</span>
+      <h2>Consulta de Lotes y Turnos de Planta</h2>
+    </div>
+    <div class="grid-2">
+      <div class="white-card">
+        <h3>Trazabilidad de Lote / Despacho</h3>
+        <p>Ingresa un código de lote para verificar su estado de cámara frigorífica o despacho programado.</p>
+        <input id="batchInput" class="batch-input" type="text" placeholder="Ej: MFR-2026-201" />
+        <div class="btn-row">
+          <button class="btn-pine" type="button" onclick="checkBatch()">Consultar lote</button>
+          <button class="btn-border" type="button" onclick="listBatches()">Ver lotes demo</button>
+        </div>
+        <div id="batchOutput" class="batch-result"></div>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-soft);">
+          <strong>Contacto de planta:</strong> +593 4 295 1180 &bull; +593 99 304 8821 &bull; planta@marinafres.ejemplo
+        </p>
+      </div>
+
+      <div class="white-card">
+        <h3>Turnos Operativos y Ubicación</h3>
+        <p>Planta ubicada en <strong>Parque Industrial El Estero</strong>, operando bajo turnos continuos:</p>
+        <ul class="shift-list">
+          <li><span>Lunes a Viernes</span><strong>06:00 – 22:00 (2 turnos)</strong></li>
+          <li><span>Sábado</span><strong>06:00 – 18:00</strong></li>
+          <li><span>Domingo</span><strong style="color: var(--plum-accent);">Sanitización y mantenimiento</strong></li>
+          <li><span>Temperatura de cámara</span><strong>-20 °C monitoreo continuo</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="clientes" class="container">
+    <div class="section-title-bar">
+      <span>Respaldo Comercial</span>
+      <h2>Opiniones de Clientes Corporativos</h2>
+    </div>
+    <div class="grid-3">
+      <article class="white-card">
+        <p style="color: var(--plum-accent); font-weight: 700; margin-bottom: 0.4rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>"Tallas uniformes y empaque resistente. Los despachos llegan con temperatura controlada en cada entrega."</p>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700;">&mdash; Jorge L. &bull; Jefe de Compras</p>
+      </article>
+      <article class="white-card">
+        <p style="color: var(--plum-accent); font-weight: 700; margin-bottom: 0.4rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>"La trazabilidad por lote agiliza nuestras auditorías de calidad y la planificación de inventario."</p>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700;">&mdash; Patricia N. &bull; Coordinadora de Calidad</p>
+      </article>
+      <article class="white-card">
+        <p style="color: var(--plum-accent); font-weight: 700; margin-bottom: 0.4rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p>"Buen rendimiento en línea IQF y respuesta rápida ante incrementos de volumen en temporada."</p>
+        <p style="margin-top: 0.6rem; font-size: 0.8rem; font-weight: 700;">&mdash; Eduardo C. &bull; Gerente Logístico</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="recursos" class="container">
+    <div class="section-title-bar">
+      <span>Navegación Web</span>
+      <h2>Hipervínculos Internos y Externos</h2>
+    </div>
+    <div class="links-grid">
+      <a class="link-box" href="#inicio">
+        <strong>Portada MarinaFres</strong>
+        <span>Volver al inicio del sitio</span>
+      </a>
+      <a class="link-box" href="#portafolio">
+        <strong>Líneas de Manufactura</strong>
+        <span>Formatos IQF, bloque y despacho</span>
+      </a>
+      <a class="link-box" href="https://developer.mozilla.org/es/docs/Web/CSS/text-align" target="_blank" rel="noopener noreferrer">
+        <strong>MDN — CSS text-align</strong>
+        <span>Justificación de texto en páginas web</span>
+      </a>
+      <a class="link-box" href="https://app.netlify.com/" target="_blank" rel="noopener noreferrer">
+        <strong>Netlify</strong>
+        <span>Publicación y actualización continua</span>
+      </a>
+    </div>
+  </section>
+
+  <div id="specModal" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <span id="specTag" class="line-tag"></span>
+      <h3 id="specTitle" style="font-size: 1.65rem; margin: 0.4rem 0 0.8rem;"></h3>
+      <p id="specBody" style="margin-bottom: 1.3rem;"></p>
+      <button class="btn-pine" type="button" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div style="max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+      <p><strong>MARINAFRES</strong> &mdash; Planta Manufacturera y Procesamiento Acuícola (Empresa ficticia).</p>
+      <p><a href="#inicio">Inicio</a> &bull; <a href="#portafolio">Líneas</a> &bull; <a href="#video-industrial">Video</a> &bull; <a href="#recursos">Enlaces</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const batches = {
+      "MFR-2026-201": "Lote MFR-2026-201: Camarón Pelado IQF (420 cajas) — Liberado en cámara frigorífica (-20 °C).",
+      "MFR-2026-202": "Lote MFR-2026-202: Entero en Bloque (600 cajas) — En tránsito con guía de despacho programada.",
+      "MFR-2026-203": "Lote MFR-2026-203: Despacho Paletizado — Recepción confirmada en destino."
+    };
+
+    function checkBatch() {
+      const val = document.getElementById("batchInput").value.trim().toUpperCase();
+      const box = document.getElementById("batchOutput");
+      box.style.display = "block";
+      if (!val) {
+        box.innerHTML = "Ingresa un código de lote (por ejemplo: <strong>MFR-2026-201</strong>).";
+      } else if (batches[val]) {
+        box.innerHTML = batches[val];
+      } else {
+        box.innerHTML = "Código <strong>" + val + "</strong> no encontrado. Prueba con MFR-2026-201, MFR-2026-202 o MFR-2026-203.";
+      }
+    }
+
+    function listBatches() {
+      const box = document.getElementById("batchOutput");
+      box.style.display = "block";
+      box.innerHTML = "<strong>Lotes de demostración:</strong> MFR-2026-201, MFR-2026-202 y MFR-2026-203.";
+    }
+
+    function openModal(title, tag, body) {
+      document.getElementById("specTitle").textContent = title;
+      document.getElementById("specTag").textContent = "ESPECIFICACIÓN: " + tag;
+      document.getElementById("specBody").textContent = body;
+      document.getElementById("specModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("specModal").style.display = "none";
+    }
+
+    const plantAudio = document.getElementById("plantAudio");
+    const plantBtn = document.getElementById("plantAudioBtn");
+    const plantLbl = document.getElementById("plantAudioLabel");
+    let audioOn = false;
+
+    plantBtn.addEventListener("click", () => {
+      if (!audioOn) {
+        plantAudio.play().then(() => {
+          audioOn = true;
+          plantLbl.textContent = "Pausar música de fondo";
+        }).catch(() => {
+          plantLbl.textContent = "Audio no disponible";
+        });
+      } else {
+        plantAudio.pause();
+        audioOn = false;
+        plantLbl.textContent = "Activar música de fondo";
+      }
+    });
+  </script>
+</body>
+</html>
